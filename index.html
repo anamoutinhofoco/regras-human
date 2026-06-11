@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fluxo de Atendimento — Instagram Human &amp; Dr. Ivan</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Nunito+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#0A0A0A;--off:#F5F2ED;--gold:#B8922A;--gold-l:#D4A84B;
+  --gold-dim:rgba(184,146,42,0.15);--gold-dim2:rgba(184,146,42,0.08);
+  --white:#FFFFFF;--divider:rgba(184,146,42,0.2);
+  --text-main:#1A1A1A;--text-muted:#6B6355;
+  --tag-h-bg:rgba(184,146,42,0.12);--tag-h-border:rgba(184,146,42,0.4);
+  --serif:'Playfair Display',Georgia,serif;
+  --cormorant:'Cormorant Garamond',Georgia,serif;
+  --sans:'Nunito Sans',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--off);color:var(--text-main);min-height:100vh}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--black);display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:56px;border-bottom:1px solid var(--divider)}
+.tl{display:flex;align-items:center;gap:16px}
+.tlogo{font-family:var(--serif);font-size:14px;font-weight:700;color:var(--gold);letter-spacing:.12em;text-transform:uppercase}
+.tsep{width:1px;height:20px;background:var(--divider)}
+.tsub{font-family:var(--sans);font-size:11px;font-weight:600;color:rgba(255,255,255,.4);letter-spacing:.06em;text-transform:uppercase}
+.tr{display:flex;gap:8px;align-items:center}
+.chip{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:20px;border:1px solid}
+.chip-human{background:var(--tag-h-bg);color:var(--gold);border-color:var(--tag-h-border)}
+.chip-ivan{background:rgba(255,255,255,.06);color:rgba(255,255,255,.5);border-color:rgba(255,255,255,.15)}
+.tabs-bar{position:fixed;top:56px;left:0;right:0;z-index:999;background:var(--black);border-bottom:1px solid var(--divider);display:flex;overflow-x:auto;padding:0 32px;-webkit-overflow-scrolling:touch}
+.tabs-bar::-webkit-scrollbar{height:2px}.tabs-bar::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px}
+.tab-btn{font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:rgba(255,255,255,.35);padding:14px 18px;border:none;background:transparent;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap}
+.tab-btn.active{color:var(--gold);border-bottom-color:var(--gold)}
+.tab-btn:hover:not(.active){color:rgba(255,255,255,.65)}
+.main{padding-top:112px;min-height:100vh}
+.section{display:none;animation:fadeIn .3s ease}
+.section.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.page{max-width:960px;margin:0 auto;padding:48px 40px 96px}
+.hero{background:var(--black);padding:64px 40px;text-align:center;border-bottom:1px solid var(--divider)}
+.hero-eyebrow{font-family:var(--sans);font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
+.hero-title{font-family:var(--serif);font-size:42px;font-weight:700;color:var(--white);line-height:1.2;margin-bottom:16px}
+.hero-title em{font-style:italic;color:var(--gold)}
+.hero-sub{font-family:var(--cormorant);font-size:19px;font-weight:300;color:rgba(255,255,255,.55);line-height:1.7;max-width:640px;margin:0 auto}
+.hero-divider{width:48px;height:1px;background:var(--gold);margin:28px auto}
+.hero-meta{display:flex;justify-content:center;gap:32px;flex-wrap:wrap}
+.hero-stat .n{font-family:var(--serif);font-size:24px;font-weight:600;color:var(--gold)}
+.hero-stat .l{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-top:4px}
+.sec-header{margin-bottom:36px;padding-bottom:20px;border-bottom:1px solid var(--divider)}
+.sec-eyebrow{font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.sec-title{font-family:var(--serif);font-size:30px;font-weight:700;color:var(--text-main);line-height:1.25}
+.sec-desc{font-family:var(--cormorant);font-size:17px;color:var(--text-muted);line-height:1.7;margin-top:10px}
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:36px}
+@media(max-width:600px){.profile-grid{grid-template-columns:1fr}}
+.profile-card{background:var(--black);border-radius:12px;padding:28px;border:1px solid var(--divider);position:relative;overflow:hidden}
+.profile-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.profile-card.human::before{background:linear-gradient(90deg,var(--gold),var(--gold-l))}
+.profile-card.ivan::before{background:linear-gradient(90deg,#4A6FA5,#7B9ECF)}
+.pc-label{font-size:9px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.pc-label.ivan-l{color:#7B9ECF}
+.pc-name{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--white);margin-bottom:8px}
+.pc-handle{font-size:12px;color:rgba(255,255,255,.4);margin-bottom:16px}
+.pc-desc{font-size:13px;color:rgba(255,255,255,.6);line-height:1.6}
+.pc-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.pc-tag{font-size:10px;font-weight:700;padding:3px 8px;border-radius:20px;background:rgba(255,255,255,.06);color:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.1)}
+.rules-grid{display:grid;gap:16px}
+.rule-card{background:var(--white);border-radius:10px;padding:24px;border:1px solid rgba(0,0,0,.06);display:flex;gap:18px;align-items:flex-start}
+.rule-num{width:36px;height:36px;border-radius:50%;background:var(--gold-dim);border:1px solid var(--tag-h-border);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:14px;font-weight:700;color:var(--gold);flex-shrink:0}
+.rule-title{font-family:var(--sans);font-size:14px;font-weight:800;color:var(--text-main);margin-bottom:6px}
+.rule-desc{font-size:13px;color:var(--text-muted);line-height:1.65}
+.rule-note{margin-top:8px;font-size:12px;color:var(--gold);font-weight:700;font-style:italic}
+.tempo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:32px}
+@media(max-width:600px){.tempo-grid{grid-template-columns:1fr}}
+.tempo-card{background:var(--black);border-radius:10px;padding:20px;border:1px solid var(--divider);text-align:center}
+.tempo-card .t{font-family:var(--serif);font-size:26px;font-weight:700;color:var(--gold);margin-bottom:6px}
+.tempo-card .l{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.tempo-card .d{font-size:12px;color:rgba(255,255,255,.3);margin-top:8px;line-height:1.5}
+.tempo-card.urgent .t{color:#E87C5A}
+.pub-section{margin-bottom:44px}
+.pub-header{display:flex;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--divider)}
+.pub-icon{width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.pub-name{font-family:var(--serif);font-size:18px;font-weight:700;color:var(--text-main)}
+.pub-desc{font-size:12px;color:var(--text-muted);margin-top:2px}
+.perfil-tabs{display:flex;margin-bottom:20px;border-radius:8px;overflow:hidden;border:1px solid var(--divider);background:var(--white)}
+.ptab{flex:1;padding:10px;text-align:center;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;background:transparent;border:none;color:var(--text-muted);transition:all .2s;border-right:1px solid var(--divider)}
+.ptab:last-child{border-right:none}
+.ptab.active.human-tab{background:var(--black);color:var(--gold)}
+.ptab.active.ivan-tab{background:#1C1C2E;color:#A5BDE0}
+.script-wrap{display:none}
+.script-wrap.active{display:block}
+.script-card{background:var(--white);border-radius:10px;border:1px solid rgba(0,0,0,.06);overflow:hidden;margin-bottom:14px}
+.script-head{padding:14px 18px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(0,0,0,.06)}
+.script-badge{font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:20px}
+.badge-comentario{background:#FEF3C7;color:#92400E}
+.badge-direct{background:#EDE9FE;color:#5B21B6}
+.badge-escalada{background:#FEE2E2;color:#991B1B}
+.script-title{font-family:var(--sans);font-size:13px;font-weight:800;color:var(--text-main)}
+.script-body{padding:18px}
+.script-text{font-family:var(--cormorant);font-size:16px;color:var(--text-main);line-height:1.75;white-space:pre-line;font-style:italic}
+.script-note{margin-top:12px;padding:10px 14px;background:var(--gold-dim2);border-left:3px solid var(--gold);border-radius:0 6px 6px 0}
+.script-note p{font-size:12px;color:var(--text-muted);line-height:1.6}
+.script-note strong{color:var(--gold);font-weight:700}
+.alert-box{border-radius:10px;padding:16px 20px;margin-bottom:20px;display:flex;gap:12px;align-items:flex-start}
+.alert-gold{background:var(--gold-dim);border:1px solid var(--tag-h-border)}
+.alert-red{background:#FEF2F2;border:1px solid #FECACA}
+.alert-icon{font-size:18px;flex-shrink:0;margin-top:1px}
+.alert-body p{font-size:13px;color:var(--text-muted);line-height:1.6}
+.alert-body strong{color:var(--text-main);font-weight:700}
+.flow-step{display:flex;gap:16px;align-items:flex-start;position:relative;padding-bottom:24px}
+.flow-step:not(:last-child)::after{content:'';position:absolute;left:19px;top:42px;bottom:0;width:1px;background:var(--divider)}
+.flow-num{width:38px;height:38px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:15px;font-weight:700;color:var(--black);flex-shrink:0}
+.flow-body{flex:1;padding-top:6px}
+.flow-label{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.flow-title{font-family:var(--sans);font-size:14px;font-weight:800;color:var(--text-main);margin-bottom:6px}
+.flow-desc{font-size:13px;color:var(--text-muted);line-height:1.6}
+.esc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.esc-grid{grid-template-columns:1fr}}
+.esc-card{background:var(--white);border-radius:10px;padding:20px;border:1px solid rgba(0,0,0,.06)}
+.esc-level{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+.esc-level.l1{color:#16A34A}.esc-level.l2{color:#D97706}.esc-level.l3{color:#DC2626}
+.esc-title{font-family:var(--sans);font-size:14px;font-weight:800;color:var(--text-main);margin-bottom:8px}
+.esc-list{list-style:none;display:flex;flex-direction:column;gap:6px}
+.esc-list li{font-size:12px;color:var(--text-muted);line-height:1.5;padding-left:14px;position:relative}
+.esc-list li::before{content:'—';position:absolute;left:0;color:var(--gold);font-size:11px}
+.check-list{display:flex;flex-direction:column;gap:10px}
+.check-item{display:flex;align-items:flex-start;gap:12px;background:var(--white);border-radius:8px;padding:14px 16px;border:1px solid rgba(0,0,0,.05)}
+.check-box{width:20px;height:20px;border-radius:4px;border:2px solid var(--gold);flex-shrink:0;margin-top:1px;cursor:pointer;transition:background .15s;display:flex;align-items:center;justify-content:center}
+.check-box.checked{background:var(--gold)}
+.check-box svg{display:none}
+.check-box.checked svg{display:block}
+.check-text{font-size:13px;color:var(--text-muted);line-height:1.55}
+.check-text strong{color:var(--text-main);font-weight:700}
+.sub-title{font-family:var(--serif);font-size:16px;font-weight:600;color:var(--text-main);margin-bottom:14px}
+@media(max-width:768px){.page{padding:32px 20px 80px}.hero{padding:48px 24px}.hero-title{font-size:30px}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="tl">
+    <span class="tlogo">Human Group</span>
+    <div class="tsep"></div>
+    <span class="tsub">Fluxo de Atendimento — Instagram</span>
+  </div>
+  <div class="tr">
+    <span class="chip chip-human">@humanclinicbr</span>
+    <span class="chip chip-ivan">@drivanlrollemberg</span>
+  </div>
+</div>
+
+<div class="tabs-bar">
+  <button class="tab-btn active" onclick="showTab('visao',this)">Visão Geral</button>
+  <button class="tab-btn" onclick="showTab('regras',this)">Regras Operacionais</button>
+  <button class="tab-btn" onclick="showTab('publicos',this)">Scripts por Público</button>
+  <button class="tab-btn" onclick="showTab('escalada',this)">Escalada e Crises</button>
+  <button class="tab-btn" onclick="showTab('checklist',this)">Checklist Diário</button>
+</div>
+
+<div class="main">
+
+<!-- VISÃO GERAL -->
+<div id="tab-visao" class="section active">
+  <div class="hero">
+    <p class="hero-eyebrow">Gestão de Comunidade — 2026</p>
+    <h1 class="hero-title">Fluxo de Atendimento<br><em>Instagram</em></h1>
+    <p class="hero-sub">Regras, scripts e protocolos de resposta para os perfis da Human Clinic e do Dr. Ivan Rollemberg, com condutas diferenciadas por público e por canal.</p>
+    <div class="hero-divider"></div>
+    <div class="hero-meta">
+      <div class="hero-stat"><div class="n">2</div><div class="l">Perfis gerenciados</div></div>
+      <div class="hero-stat"><div class="n">6</div><div class="l">Públicos mapeados</div></div>
+      <div class="hero-stat"><div class="n">1h</div><div class="l">Janela ideal — comentários</div></div>
+      <div class="hero-stat"><div class="n">3h</div><div class="l">Janela máxima — directs</div></div>
+    </div>
+  </div>
+  <div class="page">
+    <div class="sec-header">
+      <p class="sec-eyebrow">Identidade dos Perfis</p>
+      <h2 class="sec-title">Dois perfis, duas vozes, uma família de marca</h2>
+      <p class="sec-desc">Apesar de compartilharem o mesmo ecossistema, Human Clinic e Dr. Ivan Rollemberg possuem posicionamentos distintos e, portanto, tons de comunicação que precisam ser cuidadosamente mantidos em cada interação.</p>
+    </div>
+    <div class="profile-grid">
+      <div class="profile-card human">
+        <p class="pc-label">Perfil institucional</p>
+        <p class="pc-name">Human Clinic</p>
+        <p class="pc-handle">@humanclinicbr</p>
+        <p class="pc-desc">Tom sofisticado, acolhedor e técnico. Representa a instituição e fala em nome de toda a equipe. As respostas devem transmitir segurança, competência e exclusividade.</p>
+        <div class="pc-tags">
+          <span class="pc-tag">Sofisticado</span><span class="pc-tag">Técnico</span><span class="pc-tag">Acolhedor</span><span class="pc-tag">Institucional</span><span class="pc-tag">Exclusivo</span>
+        </div>
+      </div>
+      <div class="profile-card ivan">
+        <p class="pc-label ivan-l">Perfil pessoal</p>
+        <p class="pc-name">Dr. Ivan Rollemberg</p>
+        <p class="pc-handle">@drivanlrollemberg</p>
+        <p class="pc-desc">Tom próximo, intelectual e genuíno. Representa o médico, o líder e o ser humano. As respostas devem soar como se fossem escritas pelo próprio Dr. Ivan — diretas, cultas e com calor humano.</p>
+        <div class="pc-tags">
+          <span class="pc-tag">Próximo</span><span class="pc-tag">Intelectual</span><span class="pc-tag">Genuíno</span><span class="pc-tag">Líder</span><span class="pc-tag">Humano</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-header" style="margin-top:40px">
+      <p class="sec-eyebrow">Benchmarks de Mercado</p>
+      <h2 class="sec-title">O que os maiores fazem — e o que aprendemos com eles</h2>
+      <p class="sec-desc">As práticas a seguir foram extraídas da análise de perfis de alto desempenho no Instagram, incluindo contas médicas de liderança global, clínicas de estética premium, personalidades do mercado de saúde e marcas de luxo com gestão de comunidade reconhecida.</p>
+    </div>
+    <div class="rules-grid">
+      <div class="rule-card">
+        <div class="rule-num">1</div>
+        <div>
+          <p class="rule-title">Resposta rápida como diferencial de autoridade</p>
+          <p class="rule-desc">Perfis de alta autoridade respondem comentários em até 60 minutos nas primeiras 3 horas após a publicação. Esse comportamento sinaliza presença ativa e aumenta o alcance orgânico do post pelo algoritmo do Instagram.</p>
+          <p class="rule-note">Referência: clínicas como Clinique La Prairie e médicos influenciadores como Dr. Daniel Belfort.</p>
+        </div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num">2</div>
+        <div>
+          <p class="rule-title">Nunca deixar uma pergunta sem resposta no comentário</p>
+          <p class="rule-desc">Toda pergunta pública — mesmo que seja continuada no direct — deve receber uma resposta pública de pelo menos uma linha. Isso sinaliza para outros seguidores que o perfil é responsivo e gera confiança coletiva.</p>
+          <p class="rule-note">Prática aplicada por contas como Mayo Clinic, Harvard Health e grandes médicos do Brasil.</p>
+        </div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num">3</div>
+        <div>
+          <p class="rule-title">Nunca discutir ou se justificar em público</p>
+          <p class="rule-desc">Comentários negativos, críticas ou reclamações devem ser migrados imediatamente para o direct. No comentário público, apenas uma resposta breve, serena e de convite para continuar em privado.</p>
+          <p class="rule-note">Adotado por Apple, Nespresso e Hospital Albert Einstein em seus canais digitais.</p>
+        </div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num">4</div>
+        <div>
+          <p class="rule-title">Usar o nome da pessoa sempre que disponível</p>
+          <p class="rule-desc">Incluir o nome do seguidor na resposta aumenta significativamente a taxa de retorno e a percepção de atendimento personalizado. É a técnica mais simples e mais eficaz de humanização digital.</p>
+          <p class="rule-note">Prática validada por estudos de customer experience da Salesforce e HubSpot.</p>
+        </div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num">5</div>
+        <div>
+          <p class="rule-title">Nunca informar preços ou diagnósticos em comentários públicos</p>
+          <p class="rule-desc">Qualquer pergunta sobre valor, indicação de procedimento ou condição de saúde deve ser direcionada para o direct ou para a equipe comercial. Isso protege juridicamente o perfil e mantém o posicionamento premium.</p>
+          <p class="rule-note">Regra do CFM para médicos e boa prática de clínicas de alto padrão no mundo.</p>
+        </div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num">6</div>
+        <div>
+          <p class="rule-title">Interagir com marcações e reposts organicamente</p>
+          <p class="rule-desc">Quando pacientes ou parceiros marcam o perfil em publicações próprias, uma resposta rápida e genuína aumenta o alcance daquela publicação e fortalece o vínculo com o marcador. É o melhor ativador de relação sem custo.</p>
+          <p class="rule-note">Estratégia central de contas como Glossier, Valentino e clínicas de longevidade premium.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REGRAS OPERACIONAIS -->
+<div id="tab-regras" class="section">
+  <div class="page">
+    <div class="sec-header">
+      <p class="sec-eyebrow">Protocolo Operacional</p>
+      <h2 class="sec-title">Regras de funcionamento do atendimento</h2>
+      <p class="sec-desc">Estas regras definem como a equipe deve operar o monitoramento dos dois perfis no dia a dia, garantindo consistência, qualidade e proteção da imagem institucional.</p>
+    </div>
+    <div class="alert-box alert-gold" style="margin-bottom:32px">
+      <div class="alert-icon">⚠</div>
+      <div class="alert-body"><p><strong>Atenção:</strong> Enquanto não houver um responsável exclusivo pelo atendimento digital, a pessoa que gerencia o conteúdo deve também ser responsável pelo monitoramento. A recomendação é que esta função seja formalizada como responsabilidade exclusiva de um colaborador o mais breve possível, pois o tempo de resposta é um ativo de reputação.</p></div>
+    </div>
+    <p class="sub-title">Janelas de Resposta</p>
+    <div class="tempo-grid" style="margin-bottom:36px">
+      <div class="tempo-card">
+        <div class="t">até 1h</div>
+        <div class="l">Comentários nos primeiros posts</div>
+        <div class="d">Nas primeiras 3 horas após a publicação, o algoritmo avalia o engajamento. Responder rápido amplia o alcance do post.</div>
+      </div>
+      <div class="tempo-card">
+        <div class="t">até 3h</div>
+        <div class="l">Directs novos</div>
+        <div class="d">A janela de 3 horas é o limite para que o lead perceba atenção e não migre para outro canal ou concorrente.</div>
+      </div>
+      <div class="tempo-card urgent">
+        <div class="t">imediato</div>
+        <div class="l">Comentários negativos ou crises</div>
+        <div class="d">Qualquer crítica ou comentário de risco deve ser respondido e migrado para o direct em no máximo 20 minutos.</div>
+      </div>
+    </div>
+    <p class="sub-title">Fluxo de Triagem de Mensagens</p>
+    <div style="margin-bottom:36px">
+      <div class="flow-step">
+        <div class="flow-num">1</div>
+        <div class="flow-body">
+          <p class="flow-label">Identificação</p>
+          <p class="flow-title">Quem é essa pessoa?</p>
+          <p class="flow-desc">Antes de responder, identifique o perfil de quem enviou: familiar, paciente ativo, paciente inativo, novo contato, médico, parceiro, fornecedor ou influenciador. O Instagram frequentemente já oferece pistas no próprio perfil do remetente.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">2</div>
+        <div class="flow-body">
+          <p class="flow-label">Classificação</p>
+          <p class="flow-title">Qual é o canal correto?</p>
+          <p class="flow-desc">Defina se a resposta fica no comentário público, migra para o direct ou precisa de escalada para outra área. Comentários de interesse geral ficam públicos. Dúvidas específicas, preços e situações sensíveis vão para o direct.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">3</div>
+        <div class="flow-body">
+          <p class="flow-label">Aplicação do Script</p>
+          <p class="flow-title">Qual modelo usar?</p>
+          <p class="flow-desc">Aplique o script correspondente ao público identificado, adaptando nome e contexto. Nunca copie e cole sem personalizar ao menos o nome e um detalhe da mensagem original do contato.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">4</div>
+        <div class="flow-body">
+          <p class="flow-label">Registro</p>
+          <p class="flow-title">Documente o contato</p>
+          <p class="flow-desc">Toda conversa que avance para o direct deve ser registrada com nome, perfil do Instagram, data, assunto e encaminhamento dado. Isso permite que a equipe comercial ou clínica retome sem perda de contexto.</p>
+        </div>
+      </div>
+      <div class="flow-step" style="padding-bottom:0">
+        <div class="flow-num">5</div>
+        <div class="flow-body">
+          <p class="flow-label">Encerramento</p>
+          <p class="flow-title">Deixe a conversa fechada com positividade</p>
+          <p class="flow-desc">Toda troca deve terminar de forma que o contato se sinta bem atendido — mesmo quando encaminhado para outro canal. A última mensagem deve ser de acolhimento, não de instrução burocrática.</p>
+        </div>
+      </div>
+    </div>
+    <div class="sec-header" style="margin-top:40px">
+      <p class="sec-eyebrow">Regras de Proteção</p>
+      <h2 class="sec-title">O que nunca deve ser feito</h2>
+    </div>
+    <div class="rules-grid">
+      <div class="rule-card">
+        <div class="rule-num" style="background:#FEE2E2;border-color:#FECACA;color:#DC2626">!</div>
+        <div>
+          <p class="rule-title">Nunca informar preço em comentário ou direct sem qualificação</p>
+          <p class="rule-desc">Preços só devem ser informados pela equipe comercial, após levantamento das necessidades do paciente. No Instagram, sempre direcionar para agendamento de avaliação.</p>
+        </div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num" style="background:#FEE2E2;border-color:#FECACA;color:#DC2626">!</div>
+        <div>
+          <p class="rule-title">Nunca diagnosticar, indicar ou contraindicar procedimentos publicamente</p>
+          <p class="rule-desc">Qualquer orientação clínica em ambiente público fere as normas do CFM e expõe o Dr. Ivan e a Human Clinic a risco ético e jurídico. Sempre conduzir para avaliação presencial ou teleconsulta.</p>
+        </div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num" style="background:#FEE2E2;border-color:#FECACA;color:#DC2626">!</div>
+        <div>
+          <p class="rule-title">Nunca responder comentários negativos com justificativas ou defesas</p>
+          <p class="rule-desc">Resposta de defesa em comentário público amplifica o problema e demonstra fragilidade. O protocolo é sempre: empatia pública breve e migração para o privado.</p>
+        </div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num" style="background:#FEE2E2;border-color:#FECACA;color:#DC2626">!</div>
+        <div>
+          <p class="rule-title">Nunca ignorar mensagens por mais de 24 horas</p>
+          <p class="rule-desc">Mesmo que a resposta completa leve mais tempo, um reconhecimento rápido deve ser enviado em até 3 horas em horário comercial: "Olá, recebemos sua mensagem e já estamos verificando."</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCRIPTS POR PÚBLICO -->
+<div id="tab-publicos" class="section">
+  <div class="page">
+    <div class="sec-header">
+      <p class="sec-eyebrow">Scripts de Atendimento</p>
+      <h2 class="sec-title">Respostas por público e por perfil</h2>
+      <p class="sec-desc">Cada bloco apresenta o script para o perfil da Human Clinic e o script para o perfil do Dr. Ivan, separados e adaptados ao tom de cada conta. Use as abas internas para alternar entre os dois perfis.</p>
+    </div>
+    <div class="alert-box alert-gold" style="margin-bottom:36px">
+      <div class="alert-icon">ℹ</div>
+      <div class="alert-body"><p><strong>Como usar:</strong> Todos os campos entre [colchetes] devem ser preenchidos antes do envio. Nunca envie o script sem personalizar o nome e o contexto. Os scripts são modelos de linguagem — o tom deve ser mantido, mas o texto pode e deve ser ligeiramente adaptado a cada situação real.</p></div>
+    </div>
+
+    <!-- NOVO PACIENTE -->
+    <div class="pub-section">
+      <div class="pub-header">
+        <div class="pub-icon" style="background:#EDE9FE">👤</div>
+        <div class="pub-info">
+          <p class="pub-name">Novo Paciente</p>
+          <p class="pub-desc">Perfil que nunca teve contato com a clínica ou com o Dr. Ivan. Interesse inicial identificado por comentário, pergunta ou mensagem direta.</p>
+        </div>
+      </div>
+      <div class="perfil-tabs">
+        <button class="ptab active human-tab" onclick="switchPerfil(this,'np','human')">Human Clinic</button>
+        <button class="ptab ivan-tab" onclick="switchPerfil(this,'np','ivan')">Dr. Ivan</button>
+      </div>
+      <div id="np-human" class="script-wrap active">
+        <div class="script-card">
+          <div class="script-head"><span class="script-badge badge-comentario">Comentário público</span><span class="script-title">Pergunta ou interesse geral</span></div>
+          <div class="script-body">
+            <p class="script-text">Oi, [Nome]! Ficamos felizes com o seu interesse. Cada protocolo aqui na Human é pensado de forma personalizada — por isso, o melhor caminho é uma avaliação com a nossa equipe. Te mandamos uma mensagem no direct agora mesmo para te ajudar a dar o próximo passo.</p>
+            <div class="script-note"><p><strong>Ação imediata:</strong> Após publicar o comentário, envie um direct com o link de agendamento ou o contato da equipe comercial.</p></div>
+          </div>
+        </div>
+        <div class="script-card">
+          <div class="script-head"><span class="script-badge badge-direct">Direct</span><span class="script-title">Primeiro contato pelo direct</span></div>
+          <div class="script-body">
+            <p class="script-text">Olá, [Nome]! Tudo bem? Aqui é a equipe da Human Clinic. Vimos que você entrou em contato, e ficamos muito felizes com isso.
+
+A Human é uma clínica de medicina estética avançada, com 9 núcleos especializados e uma equipe técnica de alto padrão. Para que possamos entender exatamente o que você busca e apresentar as melhores opções, gostaríamos de agendar uma avaliação — presencial ou online.
+
+Posso te apresentar as opções de horário agora? É só me dizer qual a sua disponibilidade.</p>
+            <div class="script-note"><p><strong>Próximo passo:</strong> Colher nome completo, cidade e queixa principal para qualificar o lead antes de passar para a equipe comercial.</p></div>
+          </div>
+        </div>
+      </div>
+      <div id="np-ivan" class="script-wrap">
+        <div class="script-card">
+          <div class="script-head"><span class="script-badge badge-comentario">Comentário público</span><span class="script-title">Pergunta ou interesse geral</span></div>
+          <div class="script-body">
+            <p class="script-text">[Nome], obrigado pela sua pergunta. Cada caso é único e merece uma análise cuidadosa — é exatamente por isso que eu não gosto de respostas genéricas. A equipe da Human vai entrar em contato com você pelo direct para entender melhor o que você precisa.</p>
+          </div>
+        </div>
+        <div class="script-card">
+          <div class="script-head"><span class="script-badge badge-direct">Direct</span><span class="script-title">Primeiro contato pelo direct</span></div>
+          <div class="script-body">
+            <p class="script-text">Olá, [Nome]. Que bom ter você por aqui. A equipe da Human Clinic está preparada para te receber e entender o que faz sentido para o seu caso especificamente. Eles vão cuidar de você com o mesmo cuidado que eu coloco em cada protocolo que desenvolvo. Aproveita e já entra em contato diretamente: [contato da equipe].</p>
+            <div class="script-note"><p><strong>Importante:</strong> O Dr. Ivan humaniza o primeiro contato e delega. A condução comercial é sempre da equipe — nunca do médico diretamente pelo Instagram.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PACIENTE ATIVO -->
+    <div class="pub-section">
+      <div class="pub-header">
+        <div class="pub-icon" style="background:#D1FAE5">✨</div>
+        <div class="pub-info">
+          <p class="pub-name">Paciente Ativo</p>
+          <p class="pub-desc">Pessoa que já é paciente da clínica ou do Dr. Ivan, reconhecida pelo comentário ou pelo nome.</p>
+        </div>
+      </div>
+      <div class="perfil-tabs">
+        <button class="ptab active human-tab" onclick="switchPerfil(this,'pa','human')">Human Clinic</button>
+        <button class="ptab ivan-tab" onclick="switchPerfil(this,'pa','ivan')">Dr. Ivan</button>
+      </div>
+      <div id="pa-human" class="script-wrap active">
+        <div class="script-card">
+          <div class="script-head"><span class="script-badge badge-comentario">Comentário público</span><span class="script-title">Elogio ou interação positiva</span></div>
+          <div class="script-body">
+            <p class="script-text">Que bom te ver aqui, [Nome]! Cuidar de você é sempre uma satisfação enorme para toda a nossa equipe. Até a próxima visita!</p>
+          </div>
+        </div>
+        <div class="script-card">
+          <div class="script-head"><span class="script-badge badge-direct">Direct</span><span class="script-title">Dúvida sobre procedimento ou retorno</span></div>
+          <div class="script-body">
+            <p class="script-text">Oi, [Nome]! Tudo bem? Que ótimo receber sua mensagem. Para responder com mais precisão sobre [assunto mencionado], o ideal é que a nossa equipe clínica avalie o seu histórico. Vou acionar eles agora mesmo para que entrem em contato com você hoje. Pode ser?</p>
+            <div class="script-note"><p><strong>Ação:</strong> Registrar o contato e acionar a equipe clínica ou recepcionista para retorno no mesmo dia.</p></div>
+          </div>
+        </div>
+      </div>
+      <div id="pa-ivan" class="script-wrap">
+        <div class="script-card">
+          <div class="script-head"><span class="script-badge badge-comentario">Comentário público</span><span class="script-title">Elogio ou interação positiva</span></div>
+          <div class="script-body">
+            <p class="script-text">[Nome], obrigado! É muito bom acompanhar sua evolução. Você faz parte do que nos motiva a estar sempre buscando o melhor.</p>
+          </div>
+        </div>
+        <div class="script-card">
+          <div class="script-head"><span class="script-badge badge-direct">Direct</span><span class="script-title">Dúvida clínica ou pessoal</span></div>
+          <div class="script-body">
+            <p class="script-text">[Nome], fico contente com sua mensagem. Para que eu possa te orientar da melhor forma, preciso que você agende uma conversa com a minha equipe — eles têm acesso ao seu histórico completo e vão cuidar de você com toda a atenção que o seu caso merece. [contato da equipe].</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAMILIAR -->
+    <div class="pub-section">
+      <div class="pub-header">
+        <div class="pub-icon" style="background:#FEF3C7">🏠</div>
+        <div class="pub-info">
+          <p class="pub-name">Familiar</p>
+          <p class="pub-desc">Parente próximo do Dr. Ivan, da equipe ou de pacientes. Identificado pelo contexto da mensagem, pelo nome ou pelo próprio conteúdo.</p>
+        </div>
+      </div>
+      <div class="perfil-tabs">
+        <button class="ptab active human-tab" onclick="switchPerfil(this,'fam','human')">Human Clinic</button>
+        <button class="ptab ivan-tab" onclick="switchPerfil(this,'fam','ivan')">Dr. Ivan</button>
+      </div>
+      <div id="fam-human" class="script-wrap active">
+        <div class="script-card">
+          <div class="script-head"><span class="script-badge badge-comentario">Comentário ou Direct</span><span class="script-title">Qualquer contato de familiar</span></div>
+          <div class="script-body">
+            <p class="script-text">Oi, [Nome]! Que alegria ter você por aqui. Para que possamos te atender com toda a atenção que merece, vamos te encaminhar ao nosso canal de atendimento preferencial. Mando uma mensagem no direct agora.</p>
+            <div class="script-note"><p><strong>Protocolo:</strong> Redirecionar de forma discreta e exclusiva para contato interno. O familiar não deve ser tratado publicamente de forma diferente dos demais — o tratamento VIP acontece em privado.</p></div>
+          </div>
+        </div>
+      </div>
+      <div id="fam-ivan" class="script-wrap">
+        <div class="script-card">
+          <div class="script-head"><span class="script-badge badge-comentario">Comentário ou Direct</span><span class="script-title">Qualquer contato de familiar</span></div>
+          <div class="script-body">
+            <p class="script-text">[Nome]! Que surpresa boa. Me manda uma mensagem direta ou liga — a gente conversa fora daqui.</p>
+            <div class="script-note"><p><strong>Importante:</strong> No perfil do Dr. Ivan, o tom pode ser mais informal e pessoal com familiares, desde que a troca seja rapidamente migrada para canal privado — WhatsApp ou ligação. O Instagram não é o lugar certo para conversas familiares públicas.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EMPRESA PARCEIRA -->
+    <div class="pub-section">
+      <div class="pub-header">
+        <div class="pub-icon" style="background:#DBEAFE">🏢</div>
+        <div class="pub-info">
+          <p class="pub-name">Empresa Parceira ou Médico</p>
+          <p class="pub-desc">Clínicas parceiras, médicos da rede, laboratórios, instituições de ensino, representantes de marcas médicas ou qualquer pessoa jurídica com interesse de parceria.</p>
+        </div>
+      </div>
+      <div class="perfil-tabs">
+        <button class="ptab active human-tab" onclick="switchPerfil(this,'emp','human')">Human Clinic</button>
+        <button class="ptab ivan-tab" onclick="switchPerfil(this,'emp','ivan')">Dr. Ivan</button>
+      </div>
+      <div id="emp-human" class="script-wrap active">
+        <div class="script-card">
+          <div class="script-head"><span class="script-badge badge-comentario">Comentário público</span><span class="script-title">Elogio ou menção positiva</span></div>
+          <div class="script-body">
+            <p class="script-text">Que prazer contar com o reconhecimento de [nome da empresa ou perfil]! Acreditamos muito na força das conexões entre quem compartilha os mesmos valores de excelência. Nos encontramos por aqui.</p>
+          </div>
+        </div>
+        <div class="script-card">
+          <div class="script-head"><span class="script-badge badge-direct">Direct</span><span class="script-title">Proposta de parceria ou colaboração</span></div>
+          <div class="script-body">
+            <p class="script-text">Olá! Obrigado pelo contato e pelo interesse em construir algo junto com a Human. Recebemos sua mensagem e vamos direcioná-la para a área responsável pelas parcerias estratégicas. Em breve alguém da nossa equipe entra em contato pelo e-mail ou telefone que você preferir. Pode nos informar o melhor contato?</p>
+            <div class="script-note"><p><strong>Ação:</strong> Coletar nome, empresa, e-mail e breve descrição da proposta. Encaminhar para o responsável por parcerias institucionais.</p></div>
+          </div>
+        </div>
+      </div>
+      <div id="emp-ivan" class="script-wrap">
+        <div class="script-card">
+          <div class="script-head"><span class="script-badge badge-direct">Direct</span><span class="script-title">Proposta de parceria ou colaboração</span></div>
+          <div class="script-body">
+            <p class="script-text">Que ótimo receber esse contato. Parcerias que fazem sentido surgem quando os valores se encontram — e isso é algo que levo muito a sério. Minha equipe vai entrar em contato para entender melhor o que você tem em mente e ver de que forma podemos construir algo relevante juntos. Obrigado pela iniciativa.</p>
+            <div class="script-note"><p><strong>Ação:</strong> Encaminhar internamente para análise. O Dr. Ivan nunca negocia parceria diretamente pelo Instagram — a triagem é sempre feita pela equipe.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INFLUENCIADOR -->
+    <div class="pub-section">
+      <div class="pub-header">
+        <div class="pub-icon" style="background:#FCE7F3">🌟</div>
+        <div class="pub-info">
+          <p class="pub-name">Influenciador</p>
+          <p class="pub-desc">Criadores de conteúdo e personalidades digitais com audiência relevante. O primeiro contato é sempre com resposta padrão — a qualificação vem depois.</p>
+        </div>
+      </div>
+      <div class="perfil-tabs">
+        <button class="ptab active human-tab" onclick="switchPerfil(this,'inf','human')">Human Clinic</button>
+        <button class="ptab ivan-tab" onclick="switchPerfil(this,'inf','ivan')">Dr. Ivan</button>
+      </div>
+      <div id="inf-human" class="script-wrap active">
+        <div class="script-card">
+          <div class="script-head"><span class="script-badge badge-comentario">Comentário público</span><span class="script-title">Interação positiva ou menção</span></div>
+          <div class="script-body">
+            <p class="script-text">Que alegria ver seu nome por aqui, [Nome]! A Human ama conectar pessoas que inspiram. Te mandamos uma mensagem no direct.</p>
+          </div>
+        </div>
+        <div class="script-card">
+          <div class="script-head"><span class="script-badge badge-direct">Direct — Resposta Padrão</span><span class="script-title">Primeiro contato de influenciador</span></div>
+          <div class="script-body">
+            <p class="script-text">Oi, [Nome]! Ficamos muito felizes com o seu contato. A Human Clinic acredita em parcerias com pessoas que compartilham valores reais de bem-estar, estética e qualidade de vida.
+
+Gostaríamos de entender melhor o seu perfil e o que você tem em mente. Para isso, nossa equipe de marketing vai entrar em contato em breve. Pode nos informar qual é a sua preferência — e-mail ou WhatsApp?</p>
+            <div class="script-note"><p><strong>Ação:</strong> Coletar contato e número de seguidores. Encaminhar para a equipe de marketing para qualificação. Só após qualificação interna a proposta é estruturada. Nunca confirmar nada ou informar valor neste primeiro contato.</p></div>
+          </div>
+        </div>
+      </div>
+      <div id="inf-ivan" class="script-wrap">
+        <div class="script-card">
+          <div class="script-head"><span class="script-badge badge-direct">Direct — Resposta Padrão</span><span class="script-title">Primeiro contato de influenciador</span></div>
+          <div class="script-body">
+            <p class="script-text">Olá, [Nome]. Obrigado pelo contato. Colaborações que fazem sentido para mim passam sempre por um alinhamento real de propósito — e esse é um processo que levo com cuidado. Minha equipe vai entrar em contato para dar continuidade a essa conversa da melhor forma. Qual o melhor canal para eles te alcançarem?</p>
+            <div class="script-note"><p><strong>Tom do Dr. Ivan com influenciadores:</strong> Cauteloso, intelectual e sem entusiasmo excessivo. A equipe qualifica antes de qualquer avanço.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORNECEDOR -->
+    <div class="pub-section">
+      <div class="pub-header">
+        <div class="pub-icon" style="background:#F3F4F6">📦</div>
+        <div class="pub-info">
+          <p class="pub-name">Fornecedor</p>
+          <p class="pub-desc">Empresas ou pessoas físicas que oferecem produtos, serviços ou equipamentos para a clínica. Devem ser direcionados ao departamento de compras por canal específico.</p>
+        </div>
+      </div>
+      <div class="alert-box alert-gold" style="margin-bottom:16px">
+        <div class="alert-icon">🔒</div>
+        <div class="alert-body"><p><strong>Regra fixa:</strong> Nenhum fornecedor deve ser atendido ou negociado pelo Instagram. O direcionamento para o contato do departamento de compras é obrigatório e imediato. Não avance a conversa antes desse encaminhamento.</p></div>
+      </div>
+      <div class="perfil-tabs">
+        <button class="ptab active human-tab" onclick="switchPerfil(this,'forn','human')">Human Clinic</button>
+        <button class="ptab ivan-tab" onclick="switchPerfil(this,'forn','ivan')">Dr. Ivan</button>
+      </div>
+      <div id="forn-human" class="script-wrap active">
+        <div class="script-card">
+          <div class="script-head"><span class="script-badge badge-direct">Comentário ou Direct</span><span class="script-title">Oferta de produto ou serviço</span></div>
+          <div class="script-body">
+            <p class="script-text">Olá, [Nome]. Agradecemos o seu contato com a Human Clinic. Todas as propostas de fornecimento são analisadas pelo nosso departamento de compras. Para dar continuidade, por favor encaminhe sua proposta para o contato oficial: [e-mail ou telefone do departamento de compras].
+
+Nossa equipe avalia todas as solicitações e entra em contato quando houver interesse. Obrigado!</p>
+          </div>
+        </div>
+      </div>
+      <div id="forn-ivan" class="script-wrap">
+        <div class="script-card">
+          <div class="script-head"><span class="script-badge badge-direct">Comentário ou Direct</span><span class="script-title">Oferta de produto ou serviço</span></div>
+          <div class="script-body">
+            <p class="script-text">Olá! Obrigado pelo contato. Para propostas dessa natureza, o canal correto é diretamente com a equipe responsável por aquisições da Human: [e-mail ou telefone do departamento de compras]. Eles analisam todas as propostas com cuidado. Sucesso!</p>
+            <div class="script-note"><p><strong>Importante:</strong> O Dr. Ivan nunca analisa ou responde propostas de fornecimento pelo Instagram. O encaminhamento é imediato e sem abertura para negociação no canal.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ESCALADA E CRISES -->
+<div id="tab-escalada" class="section">
+  <div class="page">
+    <div class="sec-header">
+      <p class="sec-eyebrow">Gestão de Crises</p>
+      <h2 class="sec-title">Protocolo de escalada e situações críticas</h2>
+      <p class="sec-desc">Não toda situação difícil é uma crise — mas toda crise começa como uma situação difícil ignorada. Este protocolo define como agir em cada nível de risco para proteger a reputação dos perfis e do ecossistema Human.</p>
+    </div>
+    <div class="esc-grid" style="margin-bottom:36px">
+      <div class="esc-card">
+        <p class="esc-level l1">Nível 1 — Atenção</p>
+        <p class="esc-title">Comentário negativo isolado</p>
+        <ul class="esc-list">
+          <li>Reclamação de espera, atendimento ou expectativa não atingida</li>
+          <li>Comentário de insatisfação sem acusação direta</li>
+          <li>Responder publicamente com empatia e migrar para o direct em até 20 minutos</li>
+          <li>Registrar e acionar a equipe responsável pelo caso</li>
+        </ul>
+      </div>
+      <div class="esc-card">
+        <p class="esc-level l2">Nível 2 — Alerta</p>
+        <p class="esc-title">Múltiplos comentários negativos ou acusação</p>
+        <ul class="esc-list">
+          <li>Mais de dois comentários negativos em sequência</li>
+          <li>Acusação de resultado insatisfatório ou negligência</li>
+          <li>Acionar imediatamente a liderança da clínica</li>
+          <li>Suspender respostas autônomas — aguardar orientação da gestão</li>
+          <li>Não deletar comentários sem autorização</li>
+        </ul>
+      </div>
+      <div class="esc-card">
+        <p class="esc-level l3">Nível 3 — Crise</p>
+        <p class="esc-title">Acusação grave ou viralização negativa</p>
+        <ul class="esc-list">
+          <li>Acusação ética, jurídica ou de resultado adverso grave</li>
+          <li>Comentário que começa a gerar repercussão de terceiros</li>
+          <li>Acionar gestão e assessoria jurídica imediatamente</li>
+          <li>Suspender todas as publicações agendadas</li>
+          <li>Resposta só após alinhamento com equipe de gestão</li>
+          <li>Considerar comunicado oficial se necessário</li>
+        </ul>
+      </div>
+      <div class="esc-card">
+        <p class="esc-level" style="color:#6B7280">Situação Especial</p>
+        <p class="esc-title">Abordagem romântica ou inadequada</p>
+        <ul class="esc-list">
+          <li>Mensagens com insinuações ou conteúdo inadequado</li>
+          <li>Ignorar sem resposta pública</li>
+          <li>Bloquear o perfil diretamente sem engajar</li>
+          <li>Registrar e avisar a gestão se recorrente</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sec-header" style="margin-top:40px">
+      <p class="sec-eyebrow">Scripts de Crise</p>
+      <h2 class="sec-title">Como responder publicamente em situações críticas</h2>
+    </div>
+    <div class="script-card">
+      <div class="script-head"><span class="script-badge badge-escalada">Nível 1 e 2 — Comentário negativo</span><span class="script-title">Resposta pública padrão</span></div>
+      <div class="script-body">
+        <p class="script-text">Olá, [Nome]. Lamentamos muito que sua experiência não tenha sido a que esperávamos proporcionar. Isso é importante para nós e queremos entender melhor o que aconteceu. Nos envie uma mensagem no direct para que possamos conversar com toda a atenção que você merece.</p>
+        <div class="script-note"><p><strong>Nunca:</strong> justifique, questione a veracidade do relato ou peça detalhes publicamente. Apenas acolha e migre para o privado.</p></div>
+      </div>
+    </div>
+    <div class="script-card">
+      <div class="script-head"><span class="script-badge badge-escalada">Nível 1 — Direct de reclamação</span><span class="script-title">Abertura do atendimento em privado</span></div>
+      <div class="script-body">
+        <p class="script-text">Olá, [Nome]. Obrigado por nos dar a oportunidade de entender o que aconteceu. Tudo o que nos compartilhar aqui vai ser tratado com muito cuidado e sigilo. Pode me contar com mais detalhes o que você vivenciou? Quero garantir que isso seja resolvido da forma certa para você.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKLIST DIÁRIO -->
+<div id="tab-checklist" class="section">
+  <div class="page">
+    <div class="sec-header">
+      <p class="sec-eyebrow">Rotina Operacional</p>
+      <h2 class="sec-title">Checklist diário de monitoramento</h2>
+      <p class="sec-desc">Este checklist define as ações que devem ser executadas todos os dias úteis pelo responsável pelo atendimento digital. Em dias de publicação, a rotina da manhã é prioritária e não pode ser pulada.</p>
+    </div>
+    <p class="sub-title" style="margin-bottom:14px">Manhã — até as 10h</p>
+    <div class="check-list" style="margin-bottom:28px">
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"><svg width="12" height="10" viewBox="0 0 12 10" fill="none"><path d="M1 5L4.5 8.5L11 1.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-text"><strong>Verificar comentários nas publicações dos últimos 2 dias</strong> nos dois perfis e responder todos os pendentes.</div></div>
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"><svg width="12" height="10" viewBox="0 0 12 10" fill="none"><path d="M1 5L4.5 8.5L11 1.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-text"><strong>Verificar directs novos</strong> nos dois perfis e classificar por público antes de responder.</div></div>
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"><svg width="12" height="10" viewBox="0 0 12 10" fill="none"><path d="M1 5L4.5 8.5L11 1.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-text"><strong>Verificar marcações nos dois perfis</strong> e responder ou repostar aquelas que fazem sentido para a estratégia de conteúdo.</div></div>
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"><svg width="12" height="10" viewBox="0 0 12 10" fill="none"><path d="M1 5L4.5 8.5L11 1.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-text"><strong>Checar se há algum comentário negativo ou de risco</strong> e acionar o protocolo de escalada se necessário.</div></div>
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"><svg width="12" height="10" viewBox="0 0 12 10" fill="none"><path d="M1 5L4.5 8.5L11 1.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-text"><strong>Em dias de publicação:</strong> ficar em alerta nas primeiras 2 horas após o post para responder comentários com rapidez e ativar o algoritmo.</div></div>
+    </div>
+    <p class="sub-title" style="margin-bottom:14px">Tarde — entre 13h e 15h</p>
+    <div class="check-list" style="margin-bottom:28px">
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"><svg width="12" height="10" viewBox="0 0 12 10" fill="none"><path d="M1 5L4.5 8.5L11 1.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-text"><strong>Segunda rodada de verificação de comentários e directs</strong> — priorizar os que chegaram pela manhã e não foram respondidos.</div></div>
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"><svg width="12" height="10" viewBox="0 0 12 10" fill="none"><path d="M1 5L4.5 8.5L11 1.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-text"><strong>Registrar leads qualificados</strong> captados pelo direct no sistema de controle interno da equipe comercial.</div></div>
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"><svg width="12" height="10" viewBox="0 0 12 10" fill="none"><path d="M1 5L4.5 8.5L11 1.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-text"><strong>Encaminhar fornecedores e propostas de parceria</strong> para os departamentos responsáveis.</div></div>
+    </div>
+    <p class="sub-title" style="margin-bottom:14px">Noite — entre 18h e 20h</p>
+    <div class="check-list" style="margin-bottom:36px">
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"><svg width="12" height="10" viewBox="0 0 12 10" fill="none"><path d="M1 5L4.5 8.5L11 1.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-text"><strong>Terceira rodada de monitoramento</strong> — os posts do horário de maior engajamento (18h às 21h) geram mais comentários e precisam de atenção.</div></div>
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"><svg width="12" height="10" viewBox="0 0 12 10" fill="none"><path d="M1 5L4.5 8.5L11 1.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-text"><strong>Verificar se todos os stories do dia geraram perguntas ou reações</strong> e respondê-las antes de encerrar o turno.</div></div>
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"><svg width="12" height="10" viewBox="0 0 12 10" fill="none"><path d="M1 5L4.5 8.5L11 1.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-text"><strong>Fechamento do dia:</strong> todos os directs respondidos ou com reconhecimento enviado. Nenhuma mensagem aberta sem retorno.</div></div>
+    </div>
+    <div class="alert-box alert-gold">
+      <div class="alert-icon">★</div>
+      <div class="alert-body"><p><strong>Recomendação estratégica:</strong> A próxima evolução natural deste fluxo é a adoção de uma ferramenta de gestão de inbox centralizado — como ManyChat, Mlabs ou Etus — que permita atribuir conversas, criar respostas rápidas salvas e monitorar o tempo médio de atendimento. Isso reduz o risco operacional de um único responsável e eleva a qualidade do atendimento de forma mensurável.</p></div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+function switchPerfil(btn, pub, perfil) {
+  const wrap = btn.closest('.pub-section');
+  wrap.querySelectorAll('.ptab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  wrap.querySelectorAll('.script-wrap').forEach(s => s.classList.remove('active'));
+  document.getElementById(pub + '-' + perfil).classList.add('active');
+}
+function toggleCheck(box) {
+  box.classList.toggle('checked');
+}
+</script>
+</body>
+</html>
